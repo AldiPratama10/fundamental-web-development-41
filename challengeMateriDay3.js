@@ -14,38 +14,24 @@
 // Example: 7 -> 7 is a prime number
 // Example: 6 -> 6 is not a prime number
 
-// {
-  // const n = 6;
-  // for (let i = 2; i < n; i++) {
-  //   if (n % i === 0) {
-  //     console.log("Prime Number");
-  //     break;
-  //   } else {
-  //     console.log("Not a Prime Number");
-  //     break;
-  //   }
-  // }
-// }
+function checkPrimeNubmer(n){
+  let isPrime = true;
 
-// let n = 6;
-// let isPrime = true;
+  if (number <= 0) return;
+  
+  for(let i = 2; i<n; i++){
+    if(n % i === 0){
+      isPrime = false;
+      break;
+    }
+  }
 
-// if (n <= 1) {
-//     isPrime = false;
-// } else {
-//     for (let i = 2; i < n; i++) {
-//         if (n % i === 0) {
-//             isPrime = false;
-//             break;
-//         }
-//     }
-// }
-
-// if(isPrime == false){
-//     console.log("Not a Prime Number");
-// }else{
-//     console.log("Prime Nubmer")
-// }
+  if(isPrime === false){
+    console.log(${n} is not Prime)
+  }else{
+    console.log(${n} is Prime)
+  }
+}
 
 // Write a code to find the sum of the numbers 1 to N
 // Example: 5 -> 1+2+3+4+5 = 15
@@ -76,16 +62,18 @@
 // Write a code to print the first N fibonacci numbers
 // Example: 15 → 610
 
-// {
-//   const N = 15;
-//   let a = 0;
-//   let b = 1;
-//   let fibonacci = 0;
-//   while (a <= N) {
-//     fibonacci += a;
-//     let next = a + b;
-//     a = b;
-//     b = next;
-//   }
-//   console.log(fibonacci);
-// }
+function fibonacciNum(num){
+  let firstNum = 1;
+  let secondNum = 1;
+
+  for(let i = 3; i <= num; i++){
+    let now = firstNum + secondNum;
+    firstNum = secondNum;
+    secondNum = now;
+  }
+
+  return secondNum;
+}
+
+console.log(fibonacciNum(15));
+
