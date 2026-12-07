@@ -1,0 +1,22 @@
+<script>
+  const productsName = [
+    "Indomie Goreng",
+    "Pepsodent",
+    "Cheetos",
+    "Oatside",
+    "Sari Roti",
+  ];
+  const productsPrice = [3100, 19000, 11000, 9800, 4500];
+  const productStock = [200, 125, 300, 100, 350];
+
+  let items = "";
+
+    productsName.forEach((item, index) => {
+    items += `${index+1}. ${item}\n`
+  })
+
+  let input = prompt(items)
+  alert(`${productsName[input-1]} ${productsPrice[input-1]} ${productStock[input-1]}`)
+   
+ 
+</script>

@@ -1,0 +1,19 @@
+<script>
+    const firstNum = prompt('Angka Pertama')
+    const secondNum = prompt('Angka Kedua')
+    const operator = prompt('+ - / *')
+    let result = 0;
+
+    if(operator === '+'){
+        result = Number(firstNum) + Number(secondNum)
+    }else if(operator === '-'){
+        result = Number(firstNum) - Number(secondNum)
+    }else if(operator === '/'){
+        result = Number(firstNum) / Number(secondNum)
+    }else{
+        result = Number(firstNum) * Number(secondNum)
+    }
+
+    alert(`${firstNum} ${operator} ${secondNum} = ${result}`)
+   
+</script>
