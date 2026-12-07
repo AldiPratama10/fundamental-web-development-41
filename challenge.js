@@ -73,34 +73,12 @@ console.log(BMI(123, 1.75));
 // Write a function to remove all odd numbers in an array and return a new array that contains even numbers only
 // Example : [1,2,3,4,5,6,7,8,9,10] → [2,4,6,8,10]
 
-// function removeOdd(n) {
-//   let arr = [];
-
-//   for (let i = 1; i <= n; i++) {
-//     if (i % 2 === 0) {
-//       arr.push(i);
-//     }
-//   }
-
-//   return arr;
-// }
-
-// console.log(removeOdd(10));
-
-function removeOdd() {
-  let arr = [9,3,5,7,3,2,1,4,6,7,10,8];
-  // let arr2 = [];
-
-  for (let i = arr.length-1; i >= 0; i--) {
-    if (arr[i] % 2 !== 0) {
-      arr.splice(i,1);
-    }
-  }
-
-  return arr;
+function removeOdd(array){
+  return array % 2 === 0
 }
 
-console.log(removeOdd());
+const arr = [1,2,3,4,5,6,7,8,9,10].filter(removeOdd)
+console.log(arr)
 
 // Write a function to split a string and convert it into an array of words
 // Example : “Hello World” → [“Hello”, “World”]
