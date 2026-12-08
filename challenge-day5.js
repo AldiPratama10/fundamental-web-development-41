@@ -107,19 +107,15 @@ console.log(addElement([1, 2, 3, 4], 7));
 // 6. Write a function from a given array of mixed data types and return the sum of all the number
 // a. Example : mixedArray = ["3", 1, "string", null, false, undefined, 2] → 3
 
-//   let mixedArray = ["3", 1, "string", null, false, undefined, 2];
-
 function sumMixedArr(mixedArray) {
-  const sum = mixedArray.reduce((total, item) => {
-    if (typeof item === "number" && !Number.isNaN(item)) {
-      return total + item;
-    }
-    return total;
-  }, 0);
+  let sum = 0;
+
+  mixedArray.forEach((value) => {
+    if (typeof value === "number") sum += value;
+  });
 
   return sum;
 }
-
 console.log(sumMixedArr(["3", 1, "string", null, false, undefined, 2]));
 
 // 7. Write a function to insert multiple given integer (not an array) to an array and have a maximum size input. The
@@ -140,15 +136,17 @@ console.log(merge([1, 2, 3], [4, 5, 6]));
 // 9. Write a function to find duplicate values in an array
 // a. Example : arr = [1, 2, 2, 2, 3, 3, 4, 5, 5] → [2, 3, 5]
 
-{
-  const arr = [1, 2, 2, 2, 3, 3, 4, 5, 5];
-  let dupe = arr.filter(
-    (item, index) =>
-      arr.indexOf(item) !== index && arr.lastIndexOf(item) === index,
-  );
+function findDuplicate(arr){
+    const duplicate = [];
 
-  console.log(dupe);
+    arr.forEach((value) => {
+        if(arr.indexOf(value) !== arr.lastIndexOf(value) && !duplicate.includes(value)) duplicate.push(value)
+    })
+
+    return duplicate;
 }
+
+console.log(findDuplicate([1, 2, 2, 2, 3, 3, 4, 5, 5]))
 
 // 10. Write a function to find the difference in 2 given array
 // a. Example : arr1 = [1, 2, 3, 4, 5], arr2 = [3, 4, 5, 6, 7] → [1, 2, 6, 7]
@@ -174,3 +172,4 @@ diff([1, 2, 3, 4, 5], [3, 4, 5, 6, 7]);
 // 13. Write a game of rock, paper, scissor function that will return 'Win' or 'Lose'. The function will randomly pick
 // between rock, paper, or scissor.
 // Example: if you throw a rock as an argument and the function pick a scissor then it will return 'Win'
+
