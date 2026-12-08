@@ -20,63 +20,32 @@
     }
 */
 
-class foodBeverage {
-  name = "";
-  price = 0;
-  discount = 0;
-  expiryDate = "";
-  weight = 0;
-  calories = 0;
-
-  constructor(name, price, discount, expiryDate, weight, calories) {
-    this.name = name;
-    this.price = price;
-    this.discount = discount;
-    this.expiryDate = expiryDate;
-    this.weight = weight;
-    this.calories = calories;
-  }
+class Product {
+    constructor(name, price, discount, category){
+        this.name =  name
+        this.price = price
+        this.discount = discount
+        this.category = category
+    }
 }
 
-const FB = new foodBeverage("Chips", 9000, 10, "25-10-2027", 10, 150);
-console.log(FB);
-
-class fashion {
-  name = "";
-  brand = "";
-  price = 0;
-  discount = 0;
-  materials = "";
-  size = "";
-
-  constructor(name, brand, price, discount, materials, size) {
-    this.name = name;
-    this.brand = brand;
-    this.price = price;
-    this.discount = discount;
-    this.materials = materials;
-    this.size = size;
-  }
+class foodBeverage extends Product{
+    constructor(name, price, discount, expiryDate, weight, calories, flavour, category){
+        super(name, price, discount, category)
+        this.expiryDate = expiryDate
+        this.weight = weight
+        this.calories = calories
+        this.flavour = flavour
+    }
 }
 
-const fashion1 = new fashion("T-Shirt", "Uniqlo", 399000, 10, "Cotton", "L");
-console.log(fashion1);
-
-class electronic {
-  name = "";
-  brand = "";
-  price = 0;
-  type = "";
-  discount = 0;
-
-  constructor(name, brand, price, type, discount) {
-    this.name = name;
-    this.brand = brand;
-    this.price = price;
-    this.type = type;
-    this.discount = discount;
-  }
+class Fashion extends Product{
+    constructor(name, price, discount, size, color, material, brand, category, gender){
+        super(name, price, discount, category)
+        this.size = size
+        this.color = color
+        this.material = material
+        this.brand = brand
+        this.gender = gender
+    }
 }
-
-const electronic1 = new electronic("OLED TV", "Samsung", 15000000, "TV", 0);
-console.log(electronic1);
