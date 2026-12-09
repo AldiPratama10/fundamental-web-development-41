@@ -124,6 +124,21 @@ console.log(sumMixedArr(["3", 1, "string", null, false, undefined, 2]));
 // a. Example : maxSize = 5, given integers is 5, 10, 24, 3, 6, 7, 8
 // The function will return [5, 10, 24, 3, 6]
 
+function maxArray(n, ...numbers) {
+  let emptyArr = [];
+
+  for (let num of numbers) {
+    if(emptyArr.length >= n){
+      break;
+    }
+    emptyArr.push(num)
+  }
+
+  return emptyArr;
+}
+
+console.log(maxArray(5, 5, 10, 24, 3, 6, 7, 8))
+
 // 8. Write a function that will combine 2 given array into one array
 // a. Example : arr1 = [1, 2, 3], arr2 = [4, 5, 6] → [1, 2, 3, 4, 5, 6]
 
@@ -136,17 +151,21 @@ console.log(merge([1, 2, 3], [4, 5, 6]));
 // 9. Write a function to find duplicate values in an array
 // a. Example : arr = [1, 2, 2, 2, 3, 3, 4, 5, 5] → [2, 3, 5]
 
-function findDuplicate(arr){
-    const duplicate = [];
+function findDuplicate(arr) {
+  const duplicate = [];
 
-    arr.forEach((value) => {
-        if(arr.indexOf(value) !== arr.lastIndexOf(value) && !duplicate.includes(value)) duplicate.push(value)
-    })
+  arr.forEach((value) => {
+    if (
+      arr.indexOf(value) !== arr.lastIndexOf(value) &&
+      !duplicate.includes(value)
+    )
+      duplicate.push(value);
+  });
 
-    return duplicate;
+  return duplicate;
 }
 
-console.log(findDuplicate([1, 2, 2, 2, 3, 3, 4, 5, 5]))
+console.log(findDuplicate([1, 2, 2, 2, 3, 3, 4, 5, 5]));
 
 // 10. Write a function to find the difference in 2 given array
 // a. Example : arr1 = [1, 2, 3, 4, 5], arr2 = [3, 4, 5, 6, 7] → [1, 2, 6, 7]
@@ -172,4 +191,3 @@ diff([1, 2, 3, 4, 5], [3, 4, 5, 6, 7]);
 // 13. Write a game of rock, paper, scissor function that will return 'Win' or 'Lose'. The function will randomly pick
 // between rock, paper, or scissor.
 // Example: if you throw a rock as an argument and the function pick a scissor then it will return 'Win'
-
