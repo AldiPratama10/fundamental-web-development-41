@@ -184,10 +184,80 @@ diff([1, 2, 3, 4, 5], [3, 4, 5, 6, 7]);
 // let arr = [1, [], undefined, {}, "string", {}, []];
 // The function will return [1, undefined, “string”]
 
+function getPrimitivesOnly(arr) {
+  return arr.filter((item) => {
+    // In JavaScript, primitives are `null`, `undefined`, booleans, numbers,
+    // bigints, strings, and symbols. Objects (including arrays and `null`)
+    // have typeof === "object", except functions which have typeof === "function".
+    return (
+      item === null ||
+      (typeof item !== "object" && typeof item !== "function")
+    );
+  });
+}
+
+// Example usage:
+let arr = [1, [], undefined, {}, "string", {}, []];
+console.log(getPrimitivesOnly(arr)); // [1, undefined, "string"]
+
 // 12. Write a function from the below array of number that will return sum of duplicate values.
 // let arr = [10, 20, 40, 10, 50, 30, 10, 60, 10];
 // The function will return 40
 
+function sumDuplicates(nums) {
+  const counts = {}; // Tracks how many times each number appears
+  let duplicateSum = 0;
+
+  // First pass: count occurrences of each number
+  for (const num of nums) {
+    counts[num] = (counts[num] || 0) + 1;
+  }
+
+  // Second pass: add values that appear more than once
+  for (const key in counts) {
+    const count = counts[key];
+    if (count > 1) {
+      const value = Number(key);
+      // Use `value * count` to sum EVERY occurrence of a duplicated number,
+      // or `value` alone if you only want to add each duplicated number once.
+      duplicateSum += value * count;
+    }
+  }
+
+  return duplicateSum;
+}
+
+// Example usage:
+console.log(sumDuplicates([1, 2, 3, 2, 4, 3, 5])); // 10 -> (2 + 2) + (3 + 3)
+
 // 13. Write a game of rock, paper, scissor function that will return 'Win' or 'Lose'. The function will randomly pick
 // between rock, paper, or scissor.
 // Example: if you throw a rock as an argument and the function pick a scissor then it will return 'Win'
+
+function playRockPaperScissor(playerChoice) {
+  const choices = ["rock", "paper", "scissor"];
+  // Normalize input so "Rock", "ROCK", or "rock" all work
+  const normalizedChoice = playerChoice.toLowerCase();
+
+  // Validate input
+  if (!choices.includes(normalizedChoice)) {
+    throw new Error("Invalid choice. Pick 'rock', 'paper', or 'scissor'.");
+  }
+
+  // Randomly pick one of the three options for the computer/function
+  const randomIndex = Math.floor(Math.random() * choices.length);
+  const computerChoice = choices[randomIndex];
+
+  // Winning pairs for the player: [playerChoice, computerChoice]
+  const winningMoves = {
+    rock: "scissor",
+    paper: "rock",
+    scissor: "paper",
+  };
+
+  // Return 'Win' if the player's choice beats the random pick, otherwise 'Lose'
+  return winningMoves[normalizedChoice] === computerChoice ? "Win" : "Lose";
+}
+
+// Example usage:
+console.log(playRockPaperScissor("rock")); // 'Win' if computer picks 'scissor', else 'Lose'
